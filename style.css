@@ -1,0 +1,2648 @@
+
+/* Digital Card Library Version 0.1 */
+
+/* MARK: - Settings */
+
+:root {
+
+    /* Colors */
+
+    --background: #151517;
+    --sidebar-background: #1c1c1e;
+    --toolbar-background: #19191b;
+    --surface: #242426;
+    --surface-hover: #2e2e30;
+    --surface-selected: #363638;
+
+    --text-primary: #f5f5f7;
+    --text-secondary: #98989f;
+
+    --border-color: #303033;
+    --accent-color: #3478f6;
+    --accent-hover: #4a89ff;
+    --destructive-color: #ff453a;
+    --destructive-background: #d93636;
+    --destructive-hover: #ef4545;
+
+    /* Layout */
+
+    --sidebar-width: 240px;
+    --toolbar-height: 60px;
+    --inspector-width: 320px;
+
+    --content-padding: 24px;
+    --grid-spacing: 20px;
+    --card-min-width: 180px;
+
+    /* Grid Divider */
+
+    --grid-divider-width: 1px;
+    --grid-divider-color: var(--border-color);
+    --grid-divider-top: 10px;
+    --grid-divider-bottom: 50px;
+
+    /* Card Selection */
+
+    --card-selection-width: 2px;
+    --card-selection-color: var(--accent-color);
+    --card-selection-background: rgba(52, 120, 246, 0.15);
+
+    /* Controls */
+
+    --control-height: 34px;
+    --corner-radius: 8px;
+
+    /* Filter Popover */
+
+    --filter-width: 280px;
+    --filter-padding: 16px;
+    --filter-spacing: 14px;
+    --filter-offset: 10px;
+    --filter-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+
+    /* Floating Dropdown */
+
+    --dropdown-background: #29292c;
+    --dropdown-border-color: #454548;
+    --dropdown-radius: 8px;
+    --dropdown-padding: 4px;
+    --dropdown-offset: 5px;
+    --dropdown-max-height: 240px;
+    --dropdown-option-height: 32px;
+    --dropdown-viewport-margin: 8px;
+    --dropdown-reserved-space: 96px;
+    --dropdown-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --dropdown-z-index: 1000;
+
+    /* Inspector */
+
+    --inspector-padding: 16px;
+    --inspector-header-height: 54px;
+    --inspector-footer-height: 66px;
+    --inspector-section-spacing: 18px;
+    --inspector-field-spacing: 12px;
+    --inspector-image-height: 200px;
+
+    /* Card Image */
+
+    --image-preview-padding: 8px;
+    --image-drag-background: rgba(52, 120, 246, 0.12);
+    --image-action-height: 28px;
+
+    /* Confirmation Dialog */
+
+    --dialog-width: 360px;
+    --dialog-padding: 24px;
+    --dialog-radius: 12px;
+    --dialog-spacing: 16px;
+    --dialog-backdrop: rgba(0, 0, 0, 0.55);
+    --dialog-shadow: 0 18px 60px rgba(0, 0, 0, 0.5);
+
+    /* Typography */
+
+    --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-size: 13px;
+
+}
+
+/* MARK: - Global Reset */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* MARK: - HTML */
+
+html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* MARK: - Body */
+
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--background);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    font-size: var(--font-size);
+    color-scheme: dark;
+}
+
+/* MARK: - Button */
+
+button {
+    font: inherit;
+    border: none;
+    cursor: pointer;
+    color: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* MARK: - Button Focus */
+
+button:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+/* MARK: - Input */
+
+input {
+    font: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* MARK: - Input Focus */
+
+input:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+/* MARK: - Select */
+
+select {
+    font: inherit;
+    color: var(--text-primary);
+}
+
+/* MARK: - Select Focus */
+
+select:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+/* MARK: - Textarea */
+
+textarea {
+    font: inherit;
+}
+
+/* MARK: - Hidden Elements */
+
+[hidden] {
+    display: none !important;
+}
+
+/* MARK: - Application */
+
+.app {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* MARK: - Sidebar */
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    width: var(--sidebar-width);
+    height: 100%;
+    background: var(--sidebar-background);
+    border-right: 1px solid var(--border-color);
+    padding: 16px 12px;
+    overflow-y: auto;
+}
+
+/* MARK: - Application Title */
+
+.app-title {
+    padding: 8px 10px 24px;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+/* MARK: - Sidebar Section */
+
+.sidebar-section {
+    margin-bottom: 24px;
+}
+
+/* MARK: - Sidebar Section Title */
+
+.section-title {
+    display: block;
+    padding: 8px 10px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* MARK: - Sidebar Section Header */
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* MARK: - Sidebar Item */
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 34px;
+    padding: 7px 10px;
+    margin-bottom: 2px;
+    border-radius: 6px;
+    background: transparent;
+    text-align: left;
+    transition: background 120ms ease;
+}
+
+/* MARK: - Sidebar Item Hover */
+
+.sidebar-item:hover {
+    background: var(--surface-hover);
+}
+
+/* MARK: - Sidebar Item Active */
+
+.sidebar-item.active {
+    background: var(--surface-selected);
+    font-weight: 500;
+}
+
+/* MARK: - Collection Actions */
+
+.collection-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* MARK: - Add Collection Button */
+
+#addCollectionButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 19px;
+}
+
+/* MARK: - Add Collection Button Hover */
+
+#addCollectionButton:hover {
+    background: var(--surface-hover);
+    color: var(--text-primary);
+}
+
+/* MARK: - Delete Collection Button */
+
+#deleteCollectionButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--text-secondary);
+}
+
+/* MARK: - Delete Collection Button Icon */
+
+#deleteCollectionButton svg {
+    width: 15px;
+    height: 15px;
+    pointer-events: none;
+}
+
+/* MARK: - Delete Collection Button Hover */
+
+#deleteCollectionButton:hover:not(:disabled) {
+    background: var(--surface-hover);
+    color: var(--destructive-color);
+}
+
+/* MARK: - Delete Collection Button Disabled */
+
+#deleteCollectionButton:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+/* MARK: - Collection List */
+
+#collectionList {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* MARK: - Collection Row */
+
+.collection-row {
+    position: relative;
+    width: 100%;
+    min-height: 36px;
+}
+
+/* MARK: - Collection Row Sidebar Item */
+
+.collection-row .sidebar-item {
+    display: block;
+    padding-right: 36px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* MARK: - Collection Rename Button */
+
+.collection-rename-button {
+    position: absolute;
+    top: 5px;
+    right: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--text-secondary);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 120ms ease;
+}
+
+/* MARK: - Collection Rename Button Icon */
+
+.collection-rename-button svg {
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+}
+
+/* MARK: - Collection Row Hover */
+
+.collection-row:hover .collection-rename-button {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* MARK: - Collection Row Focus */
+
+.collection-row:focus-within .collection-rename-button {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* MARK: - Collection Row Active */
+
+.collection-row .sidebar-item.active + .collection-rename-button {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* MARK: - Collection Rename Button Hover */
+
+.collection-rename-button:hover {
+    background: var(--surface-hover);
+    color: var(--text-primary);
+}
+
+/* MARK: - Collection Rename Input */
+
+.collection-rename-input {
+    display: block;
+    width: 100%;
+    height: var(--control-height);
+    margin-bottom: 2px;
+    padding: 0 9px;
+    border: 1px solid var(--accent-color);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text-primary);
+}
+
+/* MARK: - Collection Rename Input Focus */
+
+.collection-rename-input:focus {
+    outline: none;
+}
+
+/* MARK: - Collection Creation */
+
+#collectionForm {
+    width: 100%;
+    margin-top: 4px;
+}
+
+/* MARK: - Collection Name Input */
+
+#collectionNameInput {
+    width: 100%;
+    height: var(--control-height);
+    padding: 0 10px;
+    border: 1px solid var(--accent-color);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text-primary);
+}
+
+/* MARK: - Collection Name Input Placeholder */
+
+#collectionNameInput::placeholder {
+    color: var(--text-secondary);
+}
+
+/* MARK: - Collection Name Input Focus */
+
+#collectionNameInput:focus {
+    outline: none;
+}
+
+/* MARK: - Main Content */
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* MARK: - Toolbar */
+
+.toolbar {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    gap: 16px;
+    height: var(--toolbar-height);
+    padding: 0 var(--content-padding);
+    background: var(--toolbar-background);
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* MARK: - Toolbar Actions */
+
+.toolbar-actions {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 12px;
+}
+
+/* MARK: - Toolbar Button */
+
+.toolbar-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--control-height);
+    height: var(--control-height);
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--corner-radius);
+    color: var(--text-secondary);
+    transition: background 120ms ease;
+}
+
+/* MARK: - Toolbar Button Icon */
+
+.toolbar-button svg {
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+}
+
+/* MARK: - Toolbar Button Hover */
+
+.toolbar-button:hover:not(:disabled) {
+    background: var(--surface-hover);
+    color: var(--text-primary);
+}
+
+/* MARK: - Toolbar Button Active */
+
+.toolbar-button.active {
+    background: var(--surface-selected);
+    color: var(--text-primary);
+}
+
+/* MARK: - Toolbar Button Disabled */
+
+.toolbar-button:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+/* MARK: - Delete Card Button */
+
+#deleteCardButton {
+    flex-shrink: 0;
+}
+
+/* MARK: - Delete Card Button Enabled */
+
+#deleteCardButton:not(:disabled) {
+    color: var(--text-primary);
+}
+
+/* MARK: - Delete Card Button Hover */
+
+#deleteCardButton:hover:not(:disabled) {
+    background: var(--surface-hover);
+    color: var(--destructive-color);
+}
+
+/* MARK: - Filter Container */
+
+.filter-container {
+    position: relative;
+    flex-shrink: 0;
+}
+
+/* MARK: - Filter Button */
+
+#filterButton {
+    position: relative;
+}
+
+/* MARK: - Filter Indicator */
+
+.filter-indicator {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    pointer-events: none;
+}
+
+/* MARK: - Filter Popover */
+
+.filter-popover {
+    position: absolute;
+    top: calc(100% + var(--filter-offset));
+    right: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    width: var(--filter-width);
+    max-height: calc(100vh - var(--toolbar-height) - var(--dropdown-reserved-space));
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--surface);
+    box-shadow: var(--filter-shadow);
+    overflow: hidden;
+}
+
+/* MARK: - Filter Header */
+
+.filter-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    padding: var(--filter-padding);
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* MARK: - Filter Header Title */
+
+.filter-header h2 {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* MARK: - Reset Filters Button */
+
+#resetFiltersButton {
+    padding: 4px 8px;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--accent-color);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* MARK: - Reset Filters Button Hover */
+
+#resetFiltersButton:hover {
+    background: var(--surface-hover);
+    color: var(--accent-hover);
+}
+
+/* MARK: - Filter Content */
+
+.filter-content {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    gap: var(--filter-spacing);
+    padding: var(--filter-padding);
+    overflow-y: auto;
+}
+
+/* MARK: - Filter Field */
+
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    gap: 6px;
+}
+
+/* MARK: - Filter Field Label */
+
+.filter-field label {
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* MARK: - Filter Divider */
+
+.filter-divider {
+    flex-shrink: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--border-color);
+}
+
+/* MARK: - Custom Dropdown */
+
+.custom-dropdown {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+/* MARK: - Custom Dropdown Trigger */
+
+.custom-dropdown-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: var(--control-height);
+    gap: 8px;
+    padding: 0 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--background);
+    color: var(--text-primary);
+    text-align: left;
+    transition: border-color 120ms ease;
+}
+
+/* MARK: - Custom Dropdown Trigger Hover */
+
+.custom-dropdown-trigger:hover:not(:disabled) {
+    border-color: var(--text-secondary);
+}
+
+/* MARK: - Custom Dropdown Trigger Focus */
+
+.custom-dropdown-trigger:focus-visible {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+/* MARK: - Custom Dropdown Trigger Active */
+
+.custom-dropdown-trigger.active {
+    border-color: var(--accent-color);
+}
+
+/* MARK: - Custom Dropdown Trigger Disabled */
+
+.custom-dropdown-trigger:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+/* MARK: - Custom Dropdown Value */
+
+.custom-dropdown-value {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* MARK: - Custom Dropdown Chevron */
+
+.custom-dropdown-chevron {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    color: var(--text-secondary);
+    pointer-events: none;
+    transition: transform 120ms ease;
+}
+
+/* MARK: - Custom Dropdown Chevron Active */
+
+.custom-dropdown-trigger.active .custom-dropdown-chevron {
+    transform: rotate(180deg);
+}
+
+/* MARK: - Floating Dropdown Menu */
+
+.floating-dropdown-menu {
+    position: fixed;
+    z-index: var(--dropdown-z-index);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-height: var(--dropdown-max-height);
+    padding: var(--dropdown-padding);
+    border: 1px solid var(--dropdown-border-color);
+    border-radius: var(--dropdown-radius);
+    background: var(--dropdown-background);
+    box-shadow: var(--dropdown-shadow);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+/* MARK: - Floating Dropdown Option */
+
+.floating-dropdown-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    width: 100%;
+    min-height: var(--dropdown-option-height);
+    gap: 8px;
+    padding: 6px 9px;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: background 100ms ease;
+}
+
+/* MARK: - Floating Dropdown Option Selected */
+
+.floating-dropdown-option.selected {
+    background: var(--surface-selected);
+}
+
+/* MARK: - Floating Dropdown Option Hover */
+
+.floating-dropdown-option:hover:not(:disabled) {
+    background: var(--surface-hover);
+}
+
+/* MARK: - Floating Dropdown Option Highlighted */
+
+.floating-dropdown-option.highlighted {
+    background: var(--surface-hover);
+    box-shadow: inset 0 0 0 1px var(--dropdown-border-color);
+}
+
+/* MARK: - Floating Dropdown Option Disabled */
+
+.floating-dropdown-option:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+/* MARK: - Floating Dropdown Option Label */
+
+.floating-dropdown-option-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* MARK: - Floating Dropdown Check */
+
+.floating-dropdown-check {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    color: var(--accent-color);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* MARK: - Floating Dropdown Check Selected */
+
+.floating-dropdown-option.selected .floating-dropdown-check {
+    opacity: 1;
+}
+
+/* MARK: - Floating Dropdown Scrollbar */
+
+.floating-dropdown-menu::-webkit-scrollbar {
+    width: 8px;
+}
+
+/* MARK: - Floating Dropdown Scrollbar Thumb */
+
+.floating-dropdown-menu::-webkit-scrollbar-thumb {
+    background: var(--dropdown-border-color);
+    border: 2px solid var(--dropdown-background);
+    border-radius: 8px;
+}
+
+/* MARK: - Sort Direction */
+
+.sort-direction {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 3px;
+    height: var(--control-height);
+    padding: 3px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--background);
+}
+
+/* MARK: - Sort Button */
+
+.sort-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    height: 100%;
+    gap: 4px;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+/* MARK: - Sort Button Icon */
+
+.sort-button svg {
+    width: 13px;
+    height: 13px;
+    pointer-events: none;
+}
+
+/* MARK: - Sort Button Hover */
+
+.sort-button:hover {
+    background: var(--surface-hover);
+    color: var(--text-primary);
+}
+
+/* MARK: - Sort Button Active */
+
+.sort-button.active {
+    background: var(--surface-selected);
+    color: var(--text-primary);
+}
+
+/* MARK: - View Controls */
+
+.view-controls {
+    display: flex;
+    align-items: center;
+    height: var(--control-height);
+    padding: 3px;
+    gap: 2px;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--corner-radius);
+}
+
+/* MARK: - View Button */
+
+.view-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 100%;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--text-secondary);
+    transition: background 120ms ease;
+}
+
+/* MARK: - View Button Icon */
+
+.view-button svg {
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+}
+
+/* MARK: - View Button Hover */
+
+.view-button:hover {
+    background: var(--surface-hover);
+    color: var(--text-primary);
+}
+
+/* MARK: - View Button Active */
+
+.view-button.active {
+    background: var(--surface-selected);
+    color: var(--text-primary);
+}
+
+/* MARK: - Search Input */
+
+#searchInput {
+    width: 260px;
+    min-width: 0;
+    height: var(--control-height);
+    padding: 0 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--corner-radius);
+    background: var(--surface);
+    color: var(--text-primary);
+    transition: border-color 120ms ease;
+}
+
+/* MARK: - Search Input Placeholder */
+
+#searchInput::placeholder {
+    color: var(--text-secondary);
+}
+
+/* MARK: - Search Input Focus */
+
+#searchInput:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+/* MARK: - Add Card Button */
+
+#addCardButton {
+    flex-shrink: 0;
+    height: var(--control-height);
+    padding: 0 16px;
+    border-radius: var(--corner-radius);
+    background: var(--accent-color);
+    color: #ffffff;
+    font-weight: 500;
+    transition: background 120ms ease;
+}
+
+/* MARK: - Add Card Button Hover */
+
+#addCardButton:hover {
+    background: var(--accent-hover);
+}
+
+/* MARK: - Workspace */
+
+.workspace {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* MARK: - Library Content */
+
+.library-content {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    padding: var(--content-padding);
+    overflow-y: auto;
+}
+
+/* MARK: - Library Header */
+
+.library-header {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 24px;
+}
+
+/* MARK: - Library Title */
+
+.library-header h1 {
+    font-size: 28px;
+    font-weight: 650;
+    letter-spacing: -0.8px;
+}
+
+/* MARK: - Card Count */
+
+#cardCount {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+/* MARK: - Card Grid */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--card-min-width)), 1fr));
+    gap: var(--grid-spacing);
+    overflow: clip;
+}
+
+/* MARK: - Card Grid Item */
+
+.card-grid-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 6px;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* MARK: - Card Grid Vertical Divider */
+
+.card-grid-item::before {
+    content: "";
+    position: absolute;
+    top: var(--grid-divider-top);
+    bottom: var(--grid-divider-bottom);
+    left: calc(var(--grid-spacing) / -2);
+    width: var(--grid-divider-width);
+    background: var(--grid-divider-color);
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+/* MARK: - Card Preview */
+
+.card-preview {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 63 / 88;
+    background: var(--surface);
+    border-radius: var(--corner-radius);
+    overflow: hidden;
+}
+
+/* MARK: - Card Preview Image */
+
+.card-preview img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* MARK: - Card Preview Placeholder */
+
+.card-preview-placeholder {
+    color: var(--text-secondary);
+    font-size: 11px;
+    text-align: center;
+}
+
+/* MARK: - Card Grid Name */
+
+.card-grid-name {
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 500;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* MARK: - Card Grid Number */
+
+.card-grid-number {
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+/* MARK: - Card Grid Selection Border */
+
+.card-grid-item .card-preview::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: var(--card-selection-width) solid transparent;
+    border-radius: inherit;
+    pointer-events: none;
+    transition: border-color 120ms ease;
+}
+
+/* MARK: - Card Grid Item Hover */
+
+.card-grid-item:hover .card-preview::after {
+    border-color: var(--dropdown-border-color);
+}
+
+/* MARK: - Card Grid Item Selected */
+
+.card-grid-item.selected .card-preview::after {
+    border-color: var(--card-selection-color);
+}
+
+/* MARK: - Card Grid Item Selected Name */
+
+.card-grid-item.selected .card-grid-name {
+    color: var(--card-selection-color);
+}
+
+/* MARK: - Card Grid Item Focus */
+
+.card-grid-item:focus-visible {
+    outline: none;
+}
+
+/* MARK: - Card Grid Item Focus Border */
+
+.card-grid-item:focus-visible .card-preview::after {
+    border-color: var(--card-selection-color);
+}
+
+/* MARK: - Card List */
+
+.card-list {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* MARK: - Card Table */
+
+.card-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+/* MARK: - Card Table Header */
+
+.card-table th {
+    height: 34px;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* MARK: - Card Table Row */
+
+.card-table tbody tr {
+    height: 60px;
+    border-bottom: 1px solid var(--border-color);
+    cursor: pointer;
+    user-select: none;
+    transition: background 120ms ease;
+}
+
+/* MARK: - Card Table Row Hover */
+
+.card-table tbody tr:hover {
+    background: var(--surface-hover);
+}
+
+/* MARK: - Card Table Row Selected */
+
+.card-table tbody tr.selected {
+    background: var(--card-selection-background);
+}
+
+/* MARK: - Card Table Row Selected Marker */
+
+.card-table tbody tr.selected td:first-child {
+    box-shadow: inset 2px 0 0 var(--card-selection-color);
+}
+
+/* MARK: - Card Table Row Focus */
+
+.card-table tbody tr:focus-visible {
+    outline: 1px solid var(--card-selection-color);
+    outline-offset: -1px;
+}
+
+/* MARK: - Card Table Cell */
+
+.card-table td {
+    padding: 8px 12px;
+    color: var(--text-primary);
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+/* MARK: - Card List Name */
+
+.card-list-name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 500;
+}
+
+/* MARK: - Card List Preview */
+
+.card-list-name .card-preview {
+    flex-shrink: 0;
+    width: 30px;
+    border-radius: 3px;
+}
+
+/* MARK: - Card List Preview Placeholder */
+
+.card-list-name .card-preview-placeholder {
+    font-size: 8px;
+}
+
+/* MARK: - Empty State */
+
+.empty-state {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: calc(100% - 48px);
+    text-align: center;
+    pointer-events: none;
+}
+
+/* MARK: - Empty State Title */
+
+.empty-state h2 {
+    margin-bottom: 8px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* MARK: - Empty State Description */
+
+.empty-state p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* MARK: - Card Inspector */
+
+.card-inspector {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    width: var(--inspector-width);
+    max-width: 100%;
+    min-height: 0;
+    background: var(--sidebar-background);
+    border-left: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+/* MARK: - Inspector Header */
+
+.inspector-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    height: var(--inspector-header-height);
+    padding: 0 var(--inspector-padding);
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* MARK: - Inspector Header Title */
+
+.inspector-header h2 {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* MARK: - Inspector Close Button */
+
+#closeInspectorButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--text-secondary);
+}
+
+/* MARK: - Inspector Close Button Icon */
+
+#closeInspectorButton svg {
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+}
+
+/* MARK: - Inspector Close Button Hover */
+
+#closeInspectorButton:hover {
+    background: var(--surface-hover);
+    color: var(--text-primary);
+}
+
+/* MARK: - Inspector Content */
+
+.inspector-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    gap: var(--inspector-section-spacing);
+    padding: var(--inspector-padding);
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+}
+
+/* MARK: - Inspector Section */
+
+.inspector-section {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    gap: var(--inspector-field-spacing);
+    padding-bottom: var(--inspector-section-spacing);
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* MARK: - Inspector Last Section */
+
+.inspector-section:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+/* MARK: - Inspector Section Title */
+
+.inspector-section-title {
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* MARK: - Image Side Controls */
+
+.image-side-controls {
+    display: flex;
+    align-items: center;
+    height: var(--control-height);
+    gap: 3px;
+    padding: 3px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--corner-radius);
+    background: var(--background);
+}
+
+/* MARK: - Image Side Button */
+
+.image-side-button {
+    flex: 1;
+    height: 100%;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 12px;
+    transition: background 120ms ease;
+}
+
+/* MARK: - Image Side Button Hover */
+
+.image-side-button:hover {
+    background: var(--surface-hover);
+    color: var(--text-primary);
+}
+
+/* MARK: - Image Side Button Active */
+
+.image-side-button.active {
+    background: var(--surface-selected);
+    color: var(--text-primary);
+}
+
+/* MARK: - Card Image Upload */
+
+.card-image-upload {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 10px;
+    width: 100%;
+    height: var(--inspector-image-height);
+    padding: 12px;
+    border: 1px dashed var(--dropdown-border-color);
+    border-radius: var(--corner-radius);
+    background: var(--surface);
+    text-align: center;
+    cursor: pointer;
+    overflow: hidden;
+    user-select: none;
+    transition: background 120ms ease, border-color 120ms ease;
+}
+
+/* MARK: - Card Image Upload Hover */
+
+.card-image-upload:hover {
+    border-color: var(--accent-color);
+    background: var(--surface-hover);
+}
+
+/* MARK: - Card Image Upload Focus */
+
+.card-image-upload:focus-visible {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+/* MARK: - Card Image Upload Icon */
+
+.card-image-upload svg {
+    width: 36px;
+    height: 36px;
+    color: var(--text-secondary);
+    pointer-events: none;
+}
+
+/* MARK: - Image Upload Title */
+
+#imageUploadTitle {
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 500;
+    pointer-events: none;
+}
+
+/* MARK: - Image Upload Description */
+
+.image-upload-description {
+    color: var(--text-secondary);
+    font-size: 11px;
+    pointer-events: none;
+}
+
+/* MARK: - Card Image Upload Filled */
+
+.card-image-upload.has-image {
+    padding: var(--image-preview-padding);
+    border-style: solid;
+    background: var(--background);
+}
+
+/* MARK: - Inspector Card Image */
+
+.inspector-card-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* MARK: - Card Image Drag Active */
+
+.card-image-upload.drag-active {
+    border: 1px solid var(--accent-color);
+    background: var(--image-drag-background);
+}
+
+/* MARK: - Card Image Actions */
+
+.card-image-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+/* MARK: - Card Image Replace Button */
+
+.card-image-replace-button {
+    flex: 1;
+    height: var(--image-action-height);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+/* MARK: - Card Image Replace Button Hover */
+
+.card-image-replace-button:hover {
+    background: var(--surface-hover);
+    color: var(--text-primary);
+}
+
+/* MARK: - Card Image Remove Button */
+
+.card-image-remove-button {
+    flex: 1;
+    height: var(--image-action-height);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+/* MARK: - Card Image Remove Button Hover */
+
+.card-image-remove-button:hover {
+    background: var(--surface-hover);
+    color: var(--destructive-color);
+}
+
+/* MARK: - Card Image Status */
+
+.card-image-status {
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* MARK: - Card Image Status Error */
+
+.card-image-status.error {
+    color: var(--destructive-color);
+}
+
+/* MARK: - Inspector Field */
+
+.inspector-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 6px;
+}
+
+/* MARK: - Inspector Field Row */
+
+.inspector-field-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+/* MARK: - Inspector Field Label */
+
+.inspector-field label {
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* MARK: - Inspector Field Input */
+
+.inspector-field input {
+    width: 100%;
+    min-width: 0;
+    height: var(--control-height);
+    padding: 0 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--background);
+    color: var(--text-primary);
+    transition: border-color 120ms ease;
+}
+
+/* MARK: - Inspector Field Input Hover */
+
+.inspector-field input:hover:not(:disabled) {
+    border-color: var(--text-secondary);
+}
+
+/* MARK: - Inspector Field Input Focus */
+
+.inspector-field input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+/* MARK: - Inspector Field Input Placeholder */
+
+.inspector-field input::placeholder {
+    color: var(--text-secondary);
+}
+
+/* MARK: - Inspector Field Input Disabled */
+
+.inspector-field input:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+/* MARK: - Inspector Number Input */
+
+.inspector-field input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+/* MARK: - Inspector Number Input Inner Spin Button */
+
+.inspector-field input[type="number"]::-webkit-inner-spin-button {
+    appearance: none;
+    margin: 0;
+}
+
+/* MARK: - Inspector Number Input Outer Spin Button */
+
+.inspector-field input[type="number"]::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+}
+
+/* MARK: - Inspector Textarea */
+
+.inspector-field textarea {
+    width: 100%;
+    min-height: 90px;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--background);
+    color: var(--text-primary);
+    line-height: 1.5;
+    resize: vertical;
+}
+
+/* MARK: - Inspector Textarea Focus */
+
+.inspector-field textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+/* MARK: - Inspector Textarea Placeholder */
+
+.inspector-field textarea::placeholder {
+    color: var(--text-secondary);
+}
+
+/* MARK: - Inspector Footer */
+
+.inspector-footer {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 10px;
+    height: var(--inspector-footer-height);
+    padding: 0 var(--inspector-padding);
+    border-top: 1px solid var(--border-color);
+    background: var(--sidebar-background);
+}
+
+/* MARK: - Cancel Card Button */
+
+#cancelCardButton {
+    flex: 1;
+    height: var(--control-height);
+    border: 1px solid var(--border-color);
+    border-radius: var(--corner-radius);
+    background: var(--surface);
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+/* MARK: - Cancel Card Button Hover */
+
+#cancelCardButton:hover {
+    background: var(--surface-hover);
+}
+
+/* MARK: - Save Card Button */
+
+#saveCardButton {
+    flex: 1;
+    height: var(--control-height);
+    border-radius: var(--corner-radius);
+    background: var(--accent-color);
+    color: #ffffff;
+    font-weight: 500;
+}
+
+/* MARK: - Save Card Button Hover */
+
+#saveCardButton:hover:not(:disabled) {
+    background: var(--accent-hover);
+}
+
+/* MARK: - Save Card Button Disabled */
+
+#saveCardButton:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+/* MARK: - Card Validation Message */
+
+#cardValidationMessage {
+    flex-shrink: 0;
+    padding: 8px var(--inspector-padding);
+}
+
+/* MARK: - Confirmation Dialog */
+
+.confirmation-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(var(--dialog-width), calc(100% - 32px));
+    max-height: calc(100% - 32px);
+    margin: auto;
+    padding: var(--dialog-padding);
+    border: 1px solid var(--dropdown-border-color);
+    border-radius: var(--dialog-radius);
+    background: var(--surface);
+    color: var(--text-primary);
+    box-shadow: var(--dialog-shadow);
+    overflow-y: auto;
+}
+
+/* MARK: - Confirmation Dialog Backdrop */
+
+.confirmation-dialog::backdrop {
+    background: var(--dialog-backdrop);
+}
+
+/* MARK: - Confirmation Dialog Content */
+
+.confirmation-dialog-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--dialog-spacing);
+}
+
+/* MARK: - Confirmation Dialog Icon */
+
+.confirmation-dialog-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: rgba(255, 69, 58, 0.1);
+    color: var(--destructive-color);
+}
+
+/* MARK: - Confirmation Dialog Icon SVG */
+
+.confirmation-dialog-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+/* MARK: - Confirmation Dialog Title */
+
+.confirmation-dialog-title {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* MARK: - Confirmation Dialog Description */
+
+.confirmation-dialog-description {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* MARK: - Confirmation Dialog Card Name */
+
+.confirmation-dialog-description strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* MARK: - Confirmation Dialog Actions */
+
+.confirmation-dialog-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+/* MARK: - Confirmation Cancel Button */
+
+.confirmation-cancel-button {
+    flex: 1;
+    height: var(--control-height);
+    border: 1px solid var(--border-color);
+    border-radius: var(--corner-radius);
+    background: var(--surface-selected);
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+/* MARK: - Confirmation Cancel Button Hover */
+
+.confirmation-cancel-button:hover {
+    background: var(--dropdown-border-color);
+}
+
+/* MARK: - Confirmation Delete Button */
+
+.confirmation-delete-button {
+    flex: 1;
+    height: var(--control-height);
+    border-radius: var(--corner-radius);
+    background: var(--destructive-background);
+    color: #ffffff;
+    font-weight: 500;
+}
+
+/* MARK: - Confirmation Delete Button Hover */
+
+.confirmation-delete-button:hover {
+    background: var(--destructive-hover);
+}
+
+/* MARK: - Scrollbar */
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+/* MARK: - Scrollbar Track */
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* MARK: - Scrollbar Thumb */
+
+::-webkit-scrollbar-thumb {
+    background: #454548;
+    border: 2px solid var(--background);
+    border-radius: 10px;
+}
+
+/* MARK: - Scrollbar Thumb Hover */
+
+::-webkit-scrollbar-thumb:hover {
+    background: #606064;
+}
+
+
+/* MARK: - Card Favorite Settings */
+
+:root {
+    --card-favorite-button-size: 28px;
+    --card-favorite-icon-size: 17px;
+    --card-favorite-offset: 6px;
+    --card-favorite-color: #98989f;
+    --card-favorite-active-color: #f5bd42;
+    --card-favorite-background: rgba(20, 20, 22, 0.85);
+    --card-favorite-hover-background: rgba(45, 45, 48, 0.95);
+}
+
+/* MARK: - Card Favorite Button */
+
+.card-favorite-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: var(--card-favorite-button-size);
+    height: var(--card-favorite-button-size);
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: var(--card-favorite-background);
+    color: var(--card-favorite-color);
+    cursor: pointer;
+    transition: color 0.15s ease, background 0.15s ease;
+}
+
+/* MARK: - Card Favorite Button Hover */
+
+.card-favorite-button:hover {
+    background: var(--card-favorite-hover-background);
+    color: var(--card-favorite-active-color);
+}
+
+/* MARK: - Card Favorite Icon */
+
+.card-favorite-button svg {
+    display: block;
+    width: var(--card-favorite-icon-size);
+    height: var(--card-favorite-icon-size);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+/* MARK: - Card Favorite Active */
+
+.card-favorite-button.favorite {
+    color: var(--card-favorite-active-color);
+}
+
+/* MARK: - Card Favorite Active Icon */
+
+.card-favorite-button.favorite svg {
+    fill: currentColor;
+}
+
+/* MARK: - Card Favorite Grid Preview */
+
+.card-grid-item .card-preview {
+    position: relative;
+}
+
+/* MARK: - Card Favorite Grid Position */
+
+.card-grid-item .card-favorite-button {
+    position: absolute;
+    top: var(--card-favorite-offset);
+    right: var(--card-favorite-offset);
+    z-index: 3;
+}
+
+/* MARK: - Card Favorite List Position */
+
+.card-list-name .card-favorite-button {
+    margin-left: auto;
+    background: transparent;
+}
+
+/* MARK: - Card Favorite List Hover */
+
+.card-list-name .card-favorite-button:hover {
+    background: var(--card-favorite-hover-background);
+}
+
+/* MARK: - Statistics Settings */
+
+:root {
+    --statistics-spacing: 20px;
+    --statistics-card-padding: 20px;
+    --statistics-card-radius: 8px;
+    --statistics-card-background: #202023;
+    --statistics-border-color: var(--border-color);
+    --statistics-text-color: var(--text-primary);
+    --statistics-secondary-color: var(--text-secondary);
+    --statistics-input-background: var(--background);
+    --statistics-input-height: var(--control-height);
+    --statistics-filter-width: 200px;
+    --statistics-progress-height: 7px;
+    --statistics-progress-background: #353538;
+    --statistics-progress-color: var(--accent-color);
+    --statistics-completed-color: #30d158;
+    --statistics-error-color: var(--destructive-color);
+    --statistics-summary-value-size: 30px;
+    --statistics-metric-value-size: 24px;
+}
+
+/* MARK: - Statistics Panel */
+
+.statistics-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--statistics-spacing);
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* MARK: - Statistics Panel Hidden */
+
+.statistics-panel[hidden] {
+    display: none;
+}
+
+/* MARK: - Statistics Toolbar */
+
+.statistics-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-shrink: 0;
+}
+
+/* MARK: - Statistics Collection Filter */
+
+.statistics-collection-filter {
+    width: var(--statistics-filter-width);
+    max-width: 100%;
+}
+
+/* MARK: - Statistics Content */
+
+.statistics-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--statistics-spacing);
+    min-width: 0;
+}
+
+/* MARK: - Statistics Summary */
+
+.statistics-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--statistics-spacing);
+}
+
+/* MARK: - Statistics Summary Card */
+
+.statistics-summary-card {
+    padding: var(--statistics-card-padding);
+    border: 1px solid var(--statistics-border-color);
+    border-radius: var(--statistics-card-radius);
+    background: var(--statistics-card-background);
+}
+
+/* MARK: - Statistics Summary Value */
+
+.statistics-summary-card .statistics-metric-value {
+    font-size: var(--statistics-summary-value-size);
+}
+
+/* MARK: - Statistics Section Title */
+
+.statistics-section-title {
+    margin: 0;
+    color: var(--statistics-text-color);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* MARK: - Statistics Collections */
+
+.statistics-collections {
+    display: flex;
+    flex-direction: column;
+    gap: var(--statistics-spacing);
+}
+
+/* MARK: - Statistics Collection Card */
+
+.statistics-collection-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--statistics-spacing);
+    padding: var(--statistics-card-padding);
+    background: var(--statistics-card-background);
+    border: 1px solid var(--statistics-border-color);
+    border-radius: var(--statistics-card-radius);
+    box-sizing: border-box;
+}
+
+/* MARK: - Statistics Collection Header */
+
+.statistics-collection-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+/* MARK: - Statistics Collection Identity */
+
+.statistics-collection-identity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+/* MARK: - Statistics Collection Icon */
+
+.statistics-collection-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    color: var(--statistics-secondary-color);
+}
+
+/* MARK: - Statistics Collection Icon SVG */
+
+.statistics-collection-icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* MARK: - Statistics Collection Name */
+
+.statistics-collection-name {
+    margin: 0;
+    color: var(--statistics-text-color);
+    font-size: 15px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* MARK: - Statistics Collection Value */
+
+.statistics-collection-value {
+    flex-shrink: 0;
+    color: var(--statistics-text-color);
+    font-size: 15px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* MARK: - Statistics Collection Metrics */
+
+.statistics-collection-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--statistics-spacing);
+}
+
+/* MARK: - Statistics Metric */
+
+.statistics-metric {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 8px;
+    min-width: 0;
+}
+
+/* MARK: - Statistics Metric Label */
+
+.statistics-metric-label {
+    color: var(--statistics-secondary-color);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+/* MARK: - Statistics Metric Value */
+
+.statistics-metric-value {
+    color: var(--statistics-text-color);
+    font-size: var(--statistics-metric-value-size);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+/* MARK: - Statistics Target Display */
+
+.statistics-target-display {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    min-height: var(--statistics-input-height);
+}
+
+/* MARK: - Statistics Target Editor */
+
+.statistics-target-editor {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: var(--statistics-input-height);
+    min-width: 0;
+}
+
+/* MARK: - Statistics Target Action */
+
+.statistics-target-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--statistics-secondary-color);
+    cursor: pointer;
+    transition: background 120ms ease, color 120ms ease;
+}
+
+/* MARK: - Statistics Target Action Icon */
+
+.statistics-target-action svg {
+    display: block;
+    width: 15px;
+    height: 15px;
+    pointer-events: none;
+}
+
+/* MARK: - Statistics Target Edit Button Hover */
+
+.statistics-target-edit-button:hover {
+    background: var(--surface-hover);
+    color: var(--statistics-text-color);
+}
+
+/* MARK: - Statistics Target Save Button */
+
+.statistics-target-save-button {
+    color: var(--statistics-completed-color);
+}
+
+/* MARK: - Statistics Target Save Button Hover */
+
+.statistics-target-save-button:hover:not(:disabled) {
+    background: var(--surface-hover);
+}
+
+/* MARK: - Statistics Target Save Button Disabled */
+
+.statistics-target-save-button:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+/* MARK: - Statistics Target Input */
+
+.statistics-target-input {
+    width: 100px;
+    min-width: 0;
+    height: var(--statistics-input-height);
+    padding: 0 10px;
+    background: var(--statistics-input-background);
+    border: 1px solid var(--statistics-border-color);
+    border-radius: 5px;
+    color: var(--statistics-text-color);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+/* MARK: - Statistics Target Input Focus */
+
+.statistics-target-input:focus {
+    border-color: var(--statistics-progress-color);
+}
+
+/* MARK: - Statistics Target Input Invalid */
+
+.statistics-target-input[aria-invalid="true"] {
+    border-color: var(--statistics-error-color);
+}
+
+/* MARK: - Statistics Target Input Placeholder */
+
+.statistics-target-input::placeholder {
+    color: var(--statistics-secondary-color);
+}
+
+/* MARK: - Statistics Target Input Inner Spin Button */
+
+.statistics-target-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* MARK: - Statistics Target Input Outer Spin Button */
+
+.statistics-target-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* MARK: - Statistics Target Error */
+
+.statistics-target-error {
+    color: var(--statistics-error-color);
+    font-size: 11px;
+}
+
+/* MARK: - Statistics Target Error Hidden */
+
+.statistics-target-error[hidden] {
+    display: none;
+}
+
+/* MARK: - Statistics Progress */
+
+.statistics-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* MARK: - Statistics Progress Track */
+
+.statistics-progress-track {
+    width: 100%;
+    height: var(--statistics-progress-height);
+    background: var(--statistics-progress-background);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+/* MARK: - Statistics Progress Track Hidden */
+
+.statistics-progress-track[hidden] {
+    display: none;
+}
+
+/* MARK: - Statistics Progress Fill */
+
+.statistics-progress-fill {
+    width: 0;
+    height: 100%;
+    border-radius: 4px;
+    background: var(--statistics-progress-color);
+    transition: width 0.2s ease, background 0.2s ease;
+}
+
+/* MARK: - Statistics Progress Fill Completed */
+
+.statistics-progress-fill.completed {
+    background: var(--statistics-completed-color);
+}
+
+/* MARK: - Statistics Progress Description */
+
+.statistics-progress-description {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+/* MARK: - Statistics Progress Count */
+
+.statistics-progress-count {
+    color: var(--statistics-secondary-color);
+    font-size: 12px;
+}
+
+/* MARK: - Statistics Progress Percentage */
+
+.statistics-progress-percentage {
+    color: var(--statistics-secondary-color);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* MARK: - Statistics Progress Percentage Completed */
+
+.statistics-progress-percentage.completed {
+    color: var(--statistics-completed-color);
+}
+
+/* MARK: - Statistics Empty State */
+
+.statistics-empty-state {
+    padding: var(--statistics-card-padding);
+    color: var(--statistics-secondary-color);
+    font-size: 13px;
+    text-align: center;
+}
+
+/* MARK: - Statistics Responsive Layout */
+
+@media (max-width: 800px) {
+
+    .statistics-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .statistics-collection-metrics {
+        gap: 12px;
+    }
+
+}
+
+/* MARK: - Card Favorite Grid Position Override */
+
+.card-grid-item .card-favorite-button {
+    left: var(--card-favorite-offset);
+    right: auto;
+}
+
+/* MARK: - Card Flip Button */
+
+.card-flip-button {
+    position: absolute;
+    top: var(--card-favorite-offset);
+    right: var(--card-favorite-offset);
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--card-favorite-button-size);
+    height: var(--card-favorite-button-size);
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: var(--card-favorite-background);
+    color: var(--card-favorite-color);
+    cursor: pointer;
+    transition: color 0.15s ease, background 0.15s ease;
+}
+
+/* MARK: - Card Flip Button Hover */
+
+.card-flip-button:hover {
+    background: var(--card-favorite-hover-background);
+    color: var(--text-primary);
+}
+
+/* MARK: - Card Flip Button Active */
+
+.card-flip-button.showing-back {
+    color: var(--text-primary);
+}
+
+/* MARK: - Card Flip Button Icon */
+
+.card-flip-button svg {
+    display: block;
+    width: var(--card-favorite-icon-size);
+    height: var(--card-favorite-icon-size);
+    pointer-events: none;
+}
+
+/* MARK: - Export Toolbar Button */
+
+#exportButton {
+    flex-shrink: 0;
+}
+
+/* MARK: - Export Popover */
+
+.export-popover {
+    position: fixed;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+    overflow-y: auto;
+    background: var(--dropdown-background);
+    border: 1px solid var(--dropdown-border-color);
+    border-radius: var(--dropdown-radius);
+    box-shadow: var(--dropdown-shadow);
+    color: var(--text-primary);
+}
+
+/* MARK: - Export Popover Hidden */
+
+.export-popover[hidden] {
+    display: none;
+}
+
+/* MARK: - Export Title */
+
+.export-title {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* MARK: - Export Scope Label */
+
+.export-label {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+/* MARK: - Export Scope Select */
+
+.export-scope {
+    width: 100%;
+    min-height: var(--control-height);
+    padding: 0 8px;
+    background: var(--surface);
+    border: 1px solid var(--dropdown-border-color);
+    border-radius: var(--corner-radius);
+    color: var(--text-primary);
+}
+
+/* MARK: - Export Card Count */
+
+.export-count {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+/* MARK: - Export Options */
+
+.export-options {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-top: 8px;
+    border-top: 1px solid var(--dropdown-border-color);
+}
+
+/* MARK: - Export Option Button */
+
+.export-option-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 34px;
+    padding: 6px 8px;
+    background: transparent;
+    border-radius: 5px;
+    color: var(--text-primary);
+    text-align: left;
+}
+
+/* MARK: - Export Option Icon */
+
+.export-option-button svg {
+    flex-shrink: 0;
+    width: 17px;
+    height: 17px;
+    color: var(--text-secondary);
+    pointer-events: none;
+}
+
+/* MARK: - Export Option Hover */
+
+.export-option-button:hover:not(:disabled) {
+    background: var(--surface-hover);
+}
+
+/* MARK: - Export Option Disabled */
+
+.export-option-button:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+/* MARK: - Export Status */
+
+.export-status {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+/* MARK: - Export Status Empty */
+
+.export-status:empty {
+    display: none;
+}
+
+/* MARK: - Export Status Error */
+
+.export-status.error {
+    color: var(--destructive-color);
+}
+
+/* MARK: - Export Clipboard Fallback */
+
+.export-clipboard-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
